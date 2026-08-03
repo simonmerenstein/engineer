@@ -493,6 +493,65 @@ main {
   color: var(--muted);
 }
 
+.project-feature {
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
+
+.feature-heading {
+  max-width: 940px;
+  margin-bottom: 38px;
+}
+
+.feature-heading .eyebrow {
+  margin-bottom: 12px;
+  color: var(--blue);
+  font-weight: 720;
+}
+
+.feature-heading h2 {
+  max-width: 900px;
+  font-size: clamp(2.2rem, 5vw, 4.35rem);
+  line-height: 0.98;
+}
+
+.feature-lead {
+  max-width: 780px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+.feature-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.feature-index {
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: 760;
+}
+
+.feature-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+}
+
+.feature-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
 .image-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -656,7 +715,8 @@ main {
   .two-col,
   .profile-layout,
   .leadership-feature,
-  .operations-list {
+  .operations-list,
+  .feature-grid {
     grid-template-columns: 1fr;
   }
 
