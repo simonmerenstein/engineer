@@ -152,7 +152,15 @@ main {
   color: #fff;
   text-decoration: none;
   border-radius: 8px;
+  font: inherit;
   font-weight: 650;
+  cursor: pointer;
+}
+
+.button.is-copied {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
 }
 
 .button.secondary {
