@@ -50,37 +50,43 @@
   const emailButtons = document.querySelectorAll("[data-copy-email]");
   if (!emailButtons.length) return;
 
+  function legacyCopy(email) {
+    const input = document.createElement("textarea");
+    input.value = email;
+    input.setAttribute("readonly", "");
+    input.style.position = "fixed";
+    input.style.opacity = "0";
+    document.body.appendChild(input);
+    input.select();
+    const copied = document.execCommand("copy");
+    input.remove();
+    return copied;
+  }
+
   async function copyEmail(button) {
     const email = button.getAttribute("data-copy-email");
     const originalLabel = button.textContent;
+    let copied = false;
 
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
         await navigator.clipboard.writeText(email);
-      } else {
-        const input = document.createElement("textarea");
-        input.value = email;
-        input.setAttribute("readonly", "");
-        input.style.position = "fixed";
-        input.style.opacity = "0";
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        input.remove();
+        copied = true;
+      } catch (error) {
+        copied = false;
       }
-
-      button.textContent = "Email copied";
-      button.classList.add("is-copied");
-      window.setTimeout(() => {
-        button.textContent = originalLabel;
-        button.classList.remove("is-copied");
-      }, 2200);
-    } catch (error) {
-      button.textContent = email;
-      window.setTimeout(() => {
-        button.textContent = originalLabel;
-      }, 4000);
     }
+
+    if (!copied) {
+      copied = legacyCopy(email);
+    }
+
+    button.textContent = copied ? "Email copied" : email;
+    button.classList.toggle("is-copied", copied);
+    window.setTimeout(() => {
+      button.textContent = originalLabel;
+      button.classList.remove("is-copied");
+    }, copied ? 2200 : 4000);
   }
 
   emailButtons.forEach((button) => {
