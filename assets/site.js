@@ -44,3 +44,46 @@
     if (event.key === "Escape" && overlay.classList.contains("is-open")) hide();
   });
 })();
+
+
+(function () {
+  const emailButtons = document.querySelectorAll("[data-copy-email]");
+  if (!emailButtons.length) return;
+
+  async function copyEmail(button) {
+    const email = button.getAttribute("data-copy-email");
+    const originalLabel = button.textContent;
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const input = document.createElement("textarea");
+        input.value = email;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+
+      button.textContent = "Email copied";
+      button.classList.add("is-copied");
+      window.setTimeout(() => {
+        button.textContent = originalLabel;
+        button.classList.remove("is-copied");
+      }, 2200);
+    } catch (error) {
+      button.textContent = email;
+      window.setTimeout(() => {
+        button.textContent = originalLabel;
+      }, 4000);
+    }
+  }
+
+  emailButtons.forEach((button) => {
+    button.addEventListener("click", () => copyEmail(button));
+  });
+})();
